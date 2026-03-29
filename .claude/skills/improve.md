@@ -37,32 +37,30 @@ This gives you the **is** — what the project actually does.
 
 ### Step 3: Score
 
-Rate each dimension 1-10 with specific evidence. Use this format:
+Read the rubric at `templates/rubric.md` in the improve-forge repo (or `~/repos-eidos-agi/improve-forge/templates/rubric.md`). It defines all 9 dimensions with calibration examples for 1, 5, and 10.
+
+Rate each dimension 1-10 with specific evidence. Output format:
 
 ```
 ## Improvement Score: <project name>
 
 | Dimension | Score | Evidence |
 |-----------|-------|----------|
-| Reliability | X/10 | <specific finding> |
-| Performance | X/10 | <specific finding> |
-| UX | X/10 | <specific finding> |
-| Security | X/10 | <specific finding> |
-| Code Quality | X/10 | <specific finding> |
-| Documentation | X/10 | <specific finding> |
-| Packaging | X/10 | <specific finding> |
-| Vision Alignment | X/10 | <specific finding> |
-| Production Readiness | X/10 | <specific finding> |
+| Reliability | X/10 | <specific file/function/behavior> |
+| Performance | X/10 | <specific file/function/behavior> |
+| UX | X/10 | <specific file/function/behavior> |
+| Security | X/10 | <specific file/function/behavior> |
+| Code Quality | X/10 | <specific file/function/behavior> |
+| Documentation | X/10 | <specific file/function/behavior> |
+| Packaging | X/10 | <specific file/function/behavior> |
+| Vision Alignment | X/10 | <specific file/function/behavior> |
+| Production Readiness | X/10 | <specific file/function/behavior> |
 
 **Overall: X/90**
 **Biggest Gap:** <the dimension with the most room for improvement>
 ```
 
-Rules:
-- Every score MUST cite a specific file, function, or behavior as evidence
-- A 10 means "nothing to improve" — almost nothing is a 10
-- A 1 means "actively broken" — be honest
-- The score is relative to the project's own vision, not some universal standard
+Use N/A for dimensions that don't apply (e.g., performance for a docs-only repo). Adjust overall denominator accordingly.
 
 ### Step 4: Prioritize
 
@@ -93,32 +91,9 @@ Rules:
 
 ### Step 7: Record
 
-Write the improvement snapshot to `improvements/` in the project:
+Write the improvement snapshot to `improvements/` in the project. Use the template at `templates/snapshot.json` in the improve-forge repo as the schema. Fill in all `{{VARIABLE}}` fields.
 
-```json
-{
-  "date": "2026-03-29",
-  "scores": {
-    "reliability": 3,
-    "performance": 4,
-    "ux": 4,
-    "security": 3,
-    "code_quality": 5,
-    "documentation": 2,
-    "packaging": 4,
-    "vision_alignment": 9,
-    "production_readiness": 2
-  },
-  "overall": 36,
-  "focus": "reliability",
-  "improvement": "Added re-entrant guard to startRecording() preventing duplicate AVAudioRecorder instances",
-  "files_changed": ["Sources/AudioRecorderService.swift"],
-  "delta": {"reliability": {"before": 3, "after": 5}},
-  "agent": "eidos-improve"
-}
-```
-
-Create `improvements/` directory if it doesn't exist. Filename is the date.
+Create `improvements/` directory if it doesn't exist. Filename is `YYYY-MM-DD.json`. If multiple runs on the same day, append `-2`, `-3`, etc.
 
 ### Step 8: Summary
 

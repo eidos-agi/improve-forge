@@ -1,0 +1,33 @@
+{
+  "date": "2026-03-29",
+  "project": "improve-forge",
+  "scores": {
+    "reliability": 3,
+    "performance": null,
+    "ux": 5,
+    "security": null,
+    "code_quality": 6,
+    "documentation": 4,
+    "packaging": 6,
+    "vision_alignment": 8,
+    "production_readiness": 3
+  },
+  "overall": 35,
+  "applicable_dimensions": 7,
+  "focus": "packaging",
+  "improvement": "Extracted rubric into templates/rubric.md with calibration examples. Added snapshot.json template. Added MIT LICENSE. Updated improve.md to reference templates instead of hardcoding. Fixed stale 'eidos-improve' name reference.",
+  "files_changed": [
+    "templates/rubric.md",
+    "templates/snapshot.json",
+    "LICENSE",
+    ".claude/skills/improve.md"
+  ],
+  "delta": {
+    "packaging": {
+      "before": 3,
+      "after": 6
+    }
+  },
+  "next_priority": "reliability — the /improve skill has never been proven on a real project other than itself. Need an end-to-end test on a different project to validate the workflow.",
+  "agent": "improve-forge"
+}

@@ -1,0 +1,28 @@
+{
+  "date": "{{DATE}}",
+  "project": "{{PROJECT_NAME}}",
+  "scores": {
+    "reliability": 0,
+    "performance": 0,
+    "ux": 0,
+    "security": 0,
+    "code_quality": 0,
+    "documentation": 0,
+    "packaging": 0,
+    "vision_alignment": 0,
+    "production_readiness": 0
+  },
+  "overall": 0,
+  "applicable_dimensions": 9,
+  "focus": "{{FOCUS_DIMENSION}}",
+  "improvement": "{{WHAT_WAS_FIXED}}",
+  "files_changed": [],
+  "delta": {
+    "{{FOCUS_DIMENSION}}": {
+      "before": 0,
+      "after": 0
+    }
+  },
+  "next_priority": "{{WHAT_TO_FIX_NEXT}}",
+  "agent": "improve-forge"
+}
