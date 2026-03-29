@@ -27,7 +27,8 @@
         "documentation": { "type": ["integer", "null"], "minimum": 1, "maximum": 10 },
         "packaging": { "type": ["integer", "null"], "minimum": 1, "maximum": 10 },
         "vision_alignment": { "type": ["integer", "null"], "minimum": 1, "maximum": 10 },
-        "production_readiness": { "type": ["integer", "null"], "minimum": 1, "maximum": 10 }
+        "production_readiness": { "type": ["integer", "null"], "minimum": 1, "maximum": 10 },
+        "contracts": { "type": ["integer", "null"], "minimum": 1, "maximum": 10 }
       },
       "additionalProperties": false
     },

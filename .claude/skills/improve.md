@@ -45,10 +45,15 @@ This gives you the **should-be** (what the project is supposed to do) and the **
 
 1. Read the directory structure
 2. Read key source files (entry points, main modules, skills)
-3. For software: check tests, build system, dependencies
-4. For forges: check skill completeness, template quality, guardrail coverage
-5. Check git log — recent activity, state of development
-6. Check for dead code, stale files, orphaned configs
+3. **Check for contracts** — does `contracts/` exist? Are there JSON Schema files defining the project's data boundaries? If yes, these are the definition of "correct." If no, note which data outputs have no contract (that's a finding).
+4. For software: check tests, build system, dependencies
+5. For software: check for built-in logging/instrumentation (chain logs, debug views) — if absent, that's a reliability gap
+6. For software: check `.gitignore` exists and build artifacts aren't tracked
+7. For multi-language apps (Swift+Python, JS+Rust): specifically check the language boundaries — that's where bugs hide
+8. For forges: check skill completeness, template quality, guardrail coverage
+9. For forges: check that data outputs (reports, snapshots, logs) have contracts in `contracts/`
+10. Check git log — recent activity, state of development
+11. Check for dead code, stale files, orphaned configs
 
 This gives you the **is** — what the project actually does.
 
@@ -105,7 +110,7 @@ Rules:
 
 ### Step 6: Verify
 
-For software: run tests, run build, confirm passing.
+For software: run tests, run build, confirm passing. If possible, test with real input (not synthetic). The first real user test finds bugs that all synthetic tests miss — eidos-assistant passed 10 CI tests but failed on the first real microphone recording because synthetic tests ran from Terminal (which has PATH) while the .app didn't.
 For knowledge forges: re-read the changed skill/doc. Does it still make sense? Does it connect to other skills properly? (This is where brutal-forge had a broken pipeline — brutalize didn't save reports, so shame-board couldn't find them.)
 
 Re-score the dimension you fixed. Show the delta.

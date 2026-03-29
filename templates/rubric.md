@@ -13,6 +13,7 @@ Score each dimension 1-10. Every score must cite specific evidence.
 | Packaging | Can someone install it without your help? | Manual setup only | Build works, rough edges | One command install, signed, tested |
 | Vision Alignment | Does the code match the stated purpose? | Code contradicts vision | Mostly aligned, gaps | Perfect match, every feature serves the vision |
 | Production Readiness | Would you ship this to a stranger? | Prototype only | Works for author, fragile for others | Ship-ready, handles errors, tested on fresh machine |
+| **Contracts** | Are data boundaries defined as schemas? | No contracts, implicit formats | Some contracts, some implicit | Every data output has a JSON Schema in contracts/ |
 
 ## Scoring Rules
 
@@ -21,3 +22,22 @@ Score each dimension 1-10. Every score must cite specific evidence.
 - A 10 is rare — almost everything can improve
 - A 1 means actively broken, not merely absent
 - N/A is valid for dimensions that don't apply (e.g., performance for a docs-only repo)
+
+## Contract Scoring Guide
+
+Contracts define data boundaries — the schemas that make a project's outputs machine-readable and validatable. Score the contracts dimension by checking:
+
+- Does `contracts/` directory exist?
+- For each structured data output (JSON files, API responses, stored records), is there a corresponding `.schema.json`?
+- Are existing contracts complete (all required fields, types, descriptions)?
+- Can output actually be validated against the schema?
+- Are contracts referenced by skills/code, or are they orphaned?
+
+| Score | Meaning |
+|-------|---------|
+| 1 | No contracts. Data formats are implicit, buried in code or prose. |
+| 3 | Some contracts exist but incomplete or not referenced. |
+| 5 | Key outputs have contracts. Some gaps. |
+| 7 | All major outputs have contracts. Referenced by skills. |
+| 9 | Complete contracts with validation. Schemas are the source of truth. |
+| 10 | Every data boundary has a schema. Output is validated at write time. |

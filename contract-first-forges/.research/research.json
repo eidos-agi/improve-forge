@@ -1,0 +1,15 @@
+{
+  "id": "419ab04d-ceae-4c99-a42e-6d3084216102",
+  "version": "0.1.0",
+  "projectName": "contract-first-forges",
+  "created": "2026-03-29",
+  "phase": "research",
+  "transitions": [
+    {
+      "phase": "research",
+      "date": "2026-03-29"
+    }
+  ],
+  "question": "How should the forge ecosystem reorganize around contracts (JSON Schema) instead of skills (markdown), and what are the right schemas for the 8 cross-system data boundaries?",
+  "context": "The forge ecosystem has 25+ forges. Each produces structured data (improvement snapshots, proposals, reports, learning logs, recording buckets). Currently these schemas are implicit \u2014 embedded as examples in skill markdown files. A contract-first approach makes schemas the primary artifact and skills secondary scaffolding. This aligns with Sutton's bitter lesson: general infrastructure scales with compute, hand-crafted knowledge doesn't. Need to define the 8 core contracts and a migration path from skill-first to contract-first."
+}
