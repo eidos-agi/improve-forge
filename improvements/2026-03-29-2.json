@@ -1,0 +1,39 @@
+{
+  "date": "2026-03-29",
+  "project": "improve-forge",
+  "scores": {
+    "reliability": 5,
+    "performance": null,
+    "ux": 6,
+    "security": null,
+    "code_quality": 6,
+    "documentation": 5,
+    "packaging": 6,
+    "vision_alignment": 8,
+    "production_readiness": 5
+  },
+  "overall": 41,
+  "applicable_dimensions": 7,
+  "focus": "production_readiness",
+  "improvement": "Added Step 0 (check previous runs) so the skill builds on prior work instead of starting fresh. Added project type detection (knowledge forge vs software vs mixed) so inapplicable steps are skipped. Made Step 7 (Record) explicitly mandatory. Added 'verify skill pipelines' rule learned from brutal-forge fix. Updated improve-history to surface next_priority from latest snapshot. Fixed hardcoded /90 denominator to use applicable dimensions.",
+  "files_changed": [
+    ".claude/skills/improve.md",
+    ".claude/skills/improve-history.md"
+  ],
+  "delta": {
+    "production_readiness": {
+      "before": 3,
+      "after": 5
+    },
+    "reliability": {
+      "before": 3,
+      "after": 5
+    },
+    "ux": {
+      "before": 5,
+      "after": 6
+    }
+  },
+  "next_priority": "documentation — need a real example in README showing actual output from a real /improve run (the brutal-forge run is perfect for this)",
+  "agent": "improve-forge"
+}
