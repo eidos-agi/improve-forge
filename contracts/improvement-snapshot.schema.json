@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eidos-agi.github.io/improve-forge/contracts/improvement-snapshot.schema.json",
+  "title": "Improvement Snapshot",
+  "description": "Record of a single improve-forge run on a project. Captures scores, the fix applied, and what to do next. The improvement history for any project is the sequence of these snapshots.",
+  "type": "object",
+  "required": ["date", "project", "scores", "overall", "applicable_dimensions", "focus", "improvement", "files_changed", "delta", "next_priority", "agent"],
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "ISO date of the improvement run"
+    },
+    "project": {
+      "type": "string",
+      "description": "Name of the project that was improved"
+    },
+    "scores": {
+      "type": "object",
+      "description": "Score for each dimension. null means N/A (dimension doesn't apply).",
+      "properties": {
+        "reliability": { "type": ["integer", "null"], "minimum": 1, "maximum": 10 },
+        "performance": { "type": ["integer", "null"], "minimum": 1, "maximum": 10 },
+        "ux": { "type": ["integer", "null"], "minimum": 1, "maximum": 10 },
+        "security": { "type": ["integer", "null"], "minimum": 1, "maximum": 10 },
+        "code_quality": { "type": ["integer", "null"], "minimum": 1, "maximum": 10 },
+        "documentation": { "type": ["integer", "null"], "minimum": 1, "maximum": 10 },
+        "packaging": { "type": ["integer", "null"], "minimum": 1, "maximum": 10 },
+        "vision_alignment": { "type": ["integer", "null"], "minimum": 1, "maximum": 10 },
+        "production_readiness": { "type": ["integer", "null"], "minimum": 1, "maximum": 10 }
+      },
+      "additionalProperties": false
+    },
+    "overall": {
+      "type": "integer",
+      "description": "Sum of all non-null scores"
+    },
+    "applicable_dimensions": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9,
+      "description": "Number of non-null dimensions (denominator for overall)"
+    },
+    "focus": {
+      "type": "string",
+      "description": "The dimension that was improved in this run"
+    },
+    "improvement": {
+      "type": "string",
+      "description": "What was fixed, in one paragraph"
+    },
+    "files_changed": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Paths of files that were modified"
+    },
+    "delta": {
+      "type": "object",
+      "description": "Score changes. Keys are dimension names.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["before", "after"],
+        "properties": {
+          "before": { "type": "integer", "minimum": 1, "maximum": 10 },
+          "after": { "type": "integer", "minimum": 1, "maximum": 10 }
+        }
+      }
+    },
+    "next_priority": {
+      "type": "string",
+      "description": "What the next improve-forge run should focus on and why"
+    },
+    "agent": {
+      "type": "string",
+      "description": "Which forge/agent produced this snapshot"
+    }
+  },
+  "additionalProperties": false
+}
